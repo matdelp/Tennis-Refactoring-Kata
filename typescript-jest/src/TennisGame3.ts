@@ -1,34 +1,45 @@
-import { TennisGame } from './TennisGame';
+import { TennisGame } from "./TennisGame";
+import {
+  combineResults,
+  getResultType,
+  getWinner,
+  getWinnerDetail,
+  hasWinner,
+  isDeuce,
+} from "./TennisGame3Helpers";
 
 export class TennisGame3 implements TennisGame {
-  private p2: number = 0;
-  private p1: number = 0;
-  private p1N: string;
-  private p2N: string;
+  private scorePlayer1: number = 0;
+  private scorePlayer2: number = 0;
+  private p1Name: string;
+  private p2Name: string;
 
   constructor(p1N: string, p2N: string) {
-    this.p1N = p1N;
-    this.p2N = p2N;
+    this.p1Name = p1N;
+    this.p2Name = p2N;
   }
 
   getScore(): string {
-    let s: string;
-    if (this.p1 < 4 && this.p2 < 4 && !(this.p1 + this.p2 === 6)) {
-      const p: string[] = ['Love', 'Fifteen', 'Thirty', 'Forty'];
-      s = p[this.p1];
-      return (this.p1 === this.p2) ? s + '-All' : s + '-' + p[this.p2];
-    } else {
-      if (this.p1 === this.p2)
-        return 'Deuce';
-      s = this.p1 > this.p2 ? this.p1N : this.p2N;
-      return (((this.p1 - this.p2) * (this.p1 - this.p2)) === 1) ? 'Advantage ' + s : 'Win for ' + s;
+    if (hasWinner(this.scorePlayer1, this.scorePlayer2)) {
+      return combineResults(
+        this.scorePlayer1,
+        this.scorePlayer2,
+        getResultType(this.scorePlayer1),
+        getResultType(this.scorePlayer2)
+      );
     }
+    if (isDeuce(this.scorePlayer1, this.scorePlayer2)) return "Deuce";
+    return (
+      getWinnerDetail(this.scorePlayer1, this.scorePlayer2) +
+      getWinner(this.scorePlayer1, this.scorePlayer2, this.p1Name, this.p2Name)
+    );
   }
 
   wonPoint(playerName: string): void {
-    if (playerName === 'player1')
-      this.p1 += 1;
-    else
-      this.p2 += 1;
+    if (playerName === "player1") {
+      this.scorePlayer1++;
+      return;
+    }
+    this.scorePlayer2++;
   }
 }
