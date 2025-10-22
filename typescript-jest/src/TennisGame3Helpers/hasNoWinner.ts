@@ -1,4 +1,4 @@
-export const hasWinner = (
+export const hasNoWinner = (
   scorePlayer1: number,
   scorePlayer2: number
 ): boolean => {

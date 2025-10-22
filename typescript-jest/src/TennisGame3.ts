@@ -4,7 +4,7 @@ import {
   getResultType,
   getWinner,
   getWinnerDetail,
-  hasWinner,
+  hasNoWinner,
   isDeuce,
 } from "./TennisGame3Helpers";
 
@@ -20,7 +20,7 @@ export class TennisGame3 implements TennisGame {
   }
 
   getScore(): string {
-    if (hasWinner(this.scorePlayer1, this.scorePlayer2)) {
+    if (hasNoWinner(this.scorePlayer1, this.scorePlayer2)) {
       return combineResults(
         this.scorePlayer1,
         this.scorePlayer2,
