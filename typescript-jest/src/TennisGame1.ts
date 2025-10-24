@@ -13,7 +13,7 @@ export class TennisGame1 implements TennisGame {
   }
 
   wonPoint(playerName: string): void {
-    if (playerName === "player1") {
+    if (playerName === this.player1) {
       this.score1++;
       return;
     }
