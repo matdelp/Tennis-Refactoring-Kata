@@ -1,11 +1,12 @@
-import { TennisGame } from './TennisGame';
+import { TennisGame } from "./TennisGame";
+import { getResultTieCase, getResultNormalCase } from "./TennisGame2Helper";
 
 export class TennisGame2 implements TennisGame {
-  P1point: number = 0;
-  P2point: number = 0;
+  player1Score: number = 0;
+  player2Score: number = 0;
 
-  P1res: string = '';
-  P2res: string = '';
+  player1result: string = "";
+  player2result: string = "";
 
   private player1Name: string;
   private player2Name: string;
@@ -16,78 +17,65 @@ export class TennisGame2 implements TennisGame {
   }
 
   getScore(): string {
-    let score: string = '';
-    if (this.P1point === this.P2point && this.P1point < 4) {
-      if (this.P1point === 0)
-        score = 'Love';
-      if (this.P1point === 1)
-        score = 'Fifteen';
-      if (this.P1point === 2)
-        score = 'Thirty';
-      score += '-All';
-    }
-    if (this.P1point === this.P2point && this.P1point >= 3)
-      score = 'Deuce';
+    let score: string = "";
+    if (this.player1Score === this.player2Score)
+      return getResultTieCase(this.player1Score);
 
-    if (this.P1point > 0 && this.P2point === 0) {
-      if (this.P1point === 1)
-        this.P1res = 'Fifteen';
-      if (this.P1point === 2)
-        this.P1res = 'Thirty';
-      if (this.P1point === 3)
-        this.P1res = 'Forty';
-
-      this.P2res = 'Love';
-      score = this.P1res + '-' + this.P2res;
+    if (this.player1Score <= 3 && this.player2Score <= 3) {
+      return getResultNormalCase(this.player1Score, this.player2Score);
     }
-    if (this.P2point > 0 && this.P1point === 0) {
-      if (this.P2point === 1)
-        this.P2res = 'Fifteen';
-      if (this.P2point === 2)
-        this.P2res = 'Thirty';
-      if (this.P2point === 3)
-        this.P2res = 'Forty';
+    //   if (this.player1Score === 1) this.player1result = "Fifteen";
+    //   if (this.player1Score === 2) this.player1result = "Thirty";
+    //   if (this.player1Score === 3) this.player1result = "Forty";
 
-      this.P1res = 'Love';
-      score = this.P1res + '-' + this.P2res;
-    }
+    //   this.player2result = "Love";
+    //   score = this.player1result + "-" + this.player2result;
+    // }
+    // if (this.player2Score > 0 && this.player1Score === 0) {
+    //   if (this.player2Score === 1) this.player2result = "Fifteen";
+    //   if (this.player2Score === 2) this.player2result = "Thirty";
+    //   if (this.player2Score === 3) this.player2result = "Forty";
 
-    if (this.P1point > this.P2point && this.P1point < 4) {
-      if (this.P1point === 2)
-        this.P1res = 'Thirty';
-      if (this.P1point === 3)
-        this.P1res = 'Forty';
-      if (this.P2point === 1)
-        this.P2res = 'Fifteen';
-      if (this.P2point === 2)
-        this.P2res = 'Thirty';
-      score = this.P1res + '-' + this.P2res;
-    }
-    if (this.P2point > this.P1point && this.P2point < 4) {
-      if (this.P2point === 2)
-        this.P2res = 'Thirty';
-      if (this.P2point === 3)
-        this.P2res = 'Forty';
-      if (this.P1point === 1)
-        this.P1res = 'Fifteen';
-      if (this.P1point === 2)
-        this.P1res = 'Thirty';
-      score = this.P1res + '-' + this.P2res;
+    //   this.player1result = "Love";
+    //   score = this.player1result + "-" + this.player2result;
+    // }
+
+    // if (this.player1Score > this.player2Score && this.player1Score < 4) {
+    //   if (this.player1Score === 2) this.player1result = "Thirty";
+    //   if (this.player1Score === 3) this.player1result = "Forty";
+    //   if (this.player2Score === 1) this.player2result = "Fifteen";
+    //   if (this.player2Score === 2) this.player2result = "Thirty";
+    //   score = this.player1result + "-" + this.player2result;
+    // }
+    // if (this.player2Score > this.player1Score && this.player2Score < 4) {
+    //   if (this.player2Score === 2) this.player2result = "Thirty";
+    //   if (this.player2Score === 3) this.player2result = "Forty";
+    //   if (this.player1Score === 1) this.player1result = "Fifteen";
+    //   if (this.player1Score === 2) this.player1result = "Thirty";
+    //   score = this.player1result + "-" + this.player2result;
+    // }
+
+    if (this.player1Score > this.player2Score && this.player2Score >= 3) {
+      score = "Advantage player1";
     }
 
-    if (this.P1point > this.P2point && this.P2point >= 3) {
-      score = 'Advantage player1';
+    if (this.player2Score > this.player1Score && this.player1Score >= 3) {
+      score = "Advantage player2";
     }
 
-    if (this.P2point > this.P1point && this.P1point >= 3) {
-      score = 'Advantage player2';
+    if (
+      this.player1Score >= 4 &&
+      this.player2Score >= 0 &&
+      this.player1Score - this.player2Score >= 2
+    ) {
+      score = "Win for player1";
     }
-
-    if (this.P1point >= 4 && this.P2point >= 0 && (this.P1point - this.P2point) >= 2) {
-      score = 'Win for player1';
-    }
-    if (this.P2point >= 4 && this.P1point >= 0 && (this.P2point - this.P1point) >= 2) {
-      score = 'Win for player2';
+    if (
+      this.player2Score >= 4 &&
+      this.player1Score >= 0 &&
+      this.player2Score - this.player1Score >= 2
+    ) {
+      score = "Win for player2";
     }
     return score;
   }
@@ -105,17 +93,15 @@ export class TennisGame2 implements TennisGame {
   }
 
   P1Score(): void {
-    this.P1point++;
+    this.player1Score++;
   }
 
   P2Score(): void {
-    this.P2point++;
+    this.player2Score++;
   }
 
   wonPoint(player: string): void {
-    if (player === 'player1')
-      this.P1Score();
-    else
-      this.P2Score();
+    if (player === "player1") this.P1Score();
+    else this.P2Score();
   }
 }
